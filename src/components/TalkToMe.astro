@@ -5,6 +5,7 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
 {agentId && (
   <section class="talk-to-me" aria-label="Voice chat with Noah">
     <button id="ttm-btn" type="button" data-state="idle">
+      <svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
       <span class="dot" aria-hidden="true"></span>
       <span class="label">Talk to me</span>
     </button>
@@ -108,31 +109,50 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
   .talk-to-me {
     margin: 2rem 0;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--rule, #e5e0d4);
+    border-top: 1px solid var(--color-rule);
   }
 
+  /* Idle: the one solid element on the page, with a mic icon and no
+     status dot. During a call it becomes an outlined button and the
+     dot appears to report call state. */
   #ttm-btn {
     font-family: inherit;
     font-size: 1rem;
-    background: transparent;
-    color: #1c1c1c;
-    border: 1px solid #1c1c1c;
+    background: var(--color-text);
+    color: var(--color-bg);
+    border: 1px solid var(--color-text);
     padding: 0.55rem 1.1rem;
+    min-height: 44px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    transition: color 120ms ease, border-color 120ms ease;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
   }
 
-  #ttm-btn:hover {
-    color: #b14545;
-    border-color: #b14545;
+  #ttm-btn[data-state="idle"]:hover {
+    background: var(--link-blue);
+    border-color: var(--link-blue);
   }
 
-  #ttm-btn:disabled {
-    cursor: progress;
-    opacity: 0.7;
+  #ttm-btn:not([data-state="idle"]) {
+    background: transparent;
+    color: var(--color-text);
+  }
+
+  #ttm-btn:not([data-state="idle"]):hover {
+    color: var(--link-blue);
+    border-color: var(--link-blue);
+  }
+
+  .mic {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  #ttm-btn:not([data-state="idle"]) .mic {
+    display: none;
   }
 
   .dot {
@@ -140,37 +160,37 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
     height: 8px;
     border-radius: 50%;
     display: inline-block;
-    background: #b14545;
+    background: var(--color-muted);
     flex-shrink: 0;
     transition: background 200ms ease;
   }
 
-  /* state: idle — solid oxblood */
+  /* state: idle — no dot; nothing is happening yet */
   #ttm-btn[data-state="idle"] .dot {
-    background: #b14545;
+    display: none;
   }
 
-  /* state: connecting — soft yellow pulse */
+  /* state: connecting — gray pulse */
   #ttm-btn[data-state="connecting"] .dot {
-    background: #c69a3f;
+    background: var(--color-muted);
     animation: ttm-pulse 1s ease-in-out infinite;
   }
 
-  /* state: listening — green, slow pulse */
+  /* state: listening — blue, slow pulse */
   #ttm-btn[data-state="listening"] .dot {
-    background: #5a8a55;
+    background: var(--link-blue);
     animation: ttm-pulse 1.6s ease-in-out infinite;
   }
 
-  /* state: speaking — oxblood, fast pulse */
+  /* state: speaking — red, fast pulse */
   #ttm-btn[data-state="speaking"] .dot {
-    background: #b14545;
+    background: var(--link-active);
     animation: ttm-pulse 0.7s ease-in-out infinite;
   }
 
-  /* state: ending — grey, no animation */
+  /* state: ending — gray, no animation */
   #ttm-btn[data-state="ending"] .dot {
-    background: #6b6b6b;
+    background: var(--color-muted);
   }
 
   @keyframes ttm-pulse {
@@ -184,15 +204,15 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
 
   .disclosure {
     font-size: 14px;
-    color: #6b6b6b;
+    color: var(--color-muted);
     margin-top: 0.6rem;
     max-width: 56ch;
   }
 
   .status {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 13px;
-    color: #b14545;
+    color: var(--color-text);
     margin-top: 0.6rem;
   }
 </style>

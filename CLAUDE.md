@@ -33,7 +33,7 @@ src/
 ├── content.config.ts      Content collection schema (Astro 6 loader API)
 ├── data/lately.yaml       Entries for the /lately/ running log (see "Adding a Lately entry")
 ├── layouts/               BaseLayout (shell), PostLayout (post chrome)
-├── components/            TalkToMe.astro (voice agent), FrozenPost.astro (renders a legacy post)
+├── components/            TalkToMe.astro (voice agent), FrozenPost.astro (renders a legacy post), PostList.astro (shared post list)
 ├── legacy/                Frozen R/blogdown posts: posts.ts (registry + head-asset data) + 3 raw HTML fragments
 ├── assets/                Build-time-optimized images (e.g. avatar.jpg)
 ├── pages/
@@ -150,6 +150,12 @@ The "Talk to me" button on the homepage opens a voice conversation with an AI ve
 
 ### Aesthetic conventions
 
-The design is intentionally early-internet-flavored: system serif body, monospace metadata, oxblood `#b14545` accent used in three places only (link hover underline, project `↗`, `::selection`), warm off-white `#fdfbf5` background. Don't reach for default-browser blue/purple links — links inherit body color and use a font-weight bump in prose for affordance, with a faded oxblood underline appearing on hover. CSS variables for these live at the top of `src/styles/global.css`.
+The design is intentionally early-internet-flavored and leans on browser defaults: system serif body, monospace metadata, white `#ffffff` background, black `#000000` text. There is no brand accent. The only hues are the browser's three default link colors (`--link-blue` `#0000ee`, `--link-visited` `#551a8b`, `--link-active` `#ee0000`), and they show up only on interaction or in the playful bits: link hover, the site title's hover cascade, the `* * *` divider's color cycle, the 404 gradient, and the Talk-to-me call-state dot. Don't add new colors; if something needs color, use one of those three. CSS variables live at the top of `src/styles/global.css`.
 
-H2s carry a 3px oxblood vertical bar to the left as a rhythm marker. `<hr>` is restyled as a centered `* * *` editorial divider via `::before` content.
+Links are ink-colored. Links in page content carry a permanent thin underline (bold is reserved for emphasis, so never use weight to mark a link); header nav links are plain. All links turn `--link-blue` on hover. `::selection` is left to the browser.
+
+H2s are plain (no decorative bar); hierarchy comes from size, weight and spacing. `<hr>` is restyled as a centered `* * *` editorial divider via `::before` content.
+
+Dates on posts use one format everywhere (`Feb 20, 2022`, from `src/lib/dates.ts`), and `/blog/` and the `/lately/` "Older writing" section share one list component (`src/components/PostList.astro`). Post pages link back to `/lately/#writing`.
+
+The Talk-to-me button is the one solid (ink-filled) element. It shows a mic icon and no status dot while idle; the dot appears only during a call.
