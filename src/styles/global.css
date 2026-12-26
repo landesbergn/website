@@ -297,9 +297,16 @@ main > *:first-child {
    thin, muted underline (so bold can mean emphasis only); header links
    are plain. On hover the underline turns oxblood. No browser-default
    blue/purple. */
-a, a:visited {
+a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Visited links look identical to unvisited ones. Only the color is
+   reset here: repeating text-decoration would out-rank `main a` below
+   and strip the underline from links that have been clicked. */
+a:visited {
+  color: inherit;
 }
 
 main a {
