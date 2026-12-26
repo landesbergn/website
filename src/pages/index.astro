@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TalkToMe from '../components/TalkToMe.astro';
+import TailspotFeature from '../components/TailspotFeature.astro';
 ---
 
 <BaseLayout title="Noah Landesberg" description="Personal site of Noah Landesberg, working on health tech product and AI at Sprinter Health.">
@@ -9,10 +10,13 @@ import TalkToMe from '../components/TalkToMe.astro';
     Previously at <a href="https://www.getfreed.ai">Freed AI</a>, <a href="https://www.helloalma.com">Alma</a>, <a href="https://www.hioscar.com">Oscar Health</a>, and <a href="https://www.athenahealth.com">athenahealth</a>.
   </p>
 
-  <p>In my spare time I enjoy tinkering:</p>
+  <p>In my spare time I enjoy tinkering. The latest:</p>
+
+  <TailspotFeature />
+
+  <p>And a few others:</p>
 
   <ul>
-    <li><a href="https://apps.apple.com/us/app/tailspot/id6773470079">Tailspot</a>, an iOS app to catch the planes flying overhead</li>
     <li><a href="https://marketflip.xyz">marketflip.xyz</a>, to flip coins weighted to live Polymarket odds</li>
     <li><a href="https://feed-me.xyz">feed-me.xyz</a>, to turn any article into a private podcast</li>
     <li><a href="https://landesbergn.github.io/rhymer/index.html">Rhymer</a>, an R package for finding rhyming words</li>

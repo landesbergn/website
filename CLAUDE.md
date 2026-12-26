@@ -33,7 +33,7 @@ src/
 ├── content.config.ts      Content collection schema (Astro 6 loader API)
 ├── data/lately.yaml       Entries for the /lately/ running log (see "Adding a Lately entry")
 ├── layouts/               BaseLayout (shell), PostLayout (post chrome)
-├── components/            TalkToMe.astro (voice agent), FrozenPost.astro (renders a legacy post)
+├── components/            TalkToMe.astro (voice agent), TailspotFeature.astro (homepage catch-the-plane mini-game), FrozenPost.astro (renders a legacy post)
 ├── legacy/                Frozen R/blogdown posts: posts.ts (registry + head-asset data) + 3 raw HTML fragments
 ├── assets/                Build-time-optimized images (e.g. avatar.jpg)
 ├── pages/
@@ -96,7 +96,7 @@ Markdown posts (4) live in the content collection and render through the dynamic
 
 The three R-rendered posts from the blogdown era — DiagrammeR, rhymer intro, Reply All scraping — are NOT in the content collection. Their raw HTML fragments live in `src/legacy/`, and `src/legacy/posts.ts` is the registry: it imports each body via `?raw` and exports a `frozenPosts` array (title, date, description, body, `headAssets`) plus a `frozenPostsBySlug` lookup. Each page at `src/pages/blog/post/<slug>.astro` is a one-line shim that passes `frozenPostsBySlug['<slug>']` to the shared `src/components/FrozenPost.astro`, which wraps it in `PostLayout` and renders the body with `<Fragment set:html={...} />`.
 
-The blog listing (`src/pages/blog/index.astro`) and the `/lately/` "Older writing" list combine both sources by importing `frozenPosts` and merging it with `getCollection('blog')` results, sorted newest-first. (The home page no longer lists posts — it's bio + Talk-to-me only.)
+The blog listing (`src/pages/blog/index.astro`) and the `/lately/` "Older writing" list combine both sources by importing `frozenPosts` and merging it with `getCollection('blog')` results, sorted newest-first. (The home page no longer lists posts — it's bio + Tailspot feature + project list + Talk-to-me.)
 
 **Why**: re-running the original R code at build time would require maintaining R + blogdown forever. The pre-rendered HTML is the canonical artifact for those posts; we serve it as-is.
 
