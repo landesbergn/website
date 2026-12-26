@@ -112,14 +112,13 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
     border-top: 1px solid var(--color-rule);
   }
 
-  /* Idle: the one solid element on the page, with a mic icon and no
-     status dot. During a call it becomes an outlined button and the
-     dot appears to report call state. */
+  /* Outlined button. Idle shows a mic icon and no status dot; during a
+     call the dot replaces the mic and reports call state. */
   #ttm-btn {
     font-family: inherit;
     font-size: 1rem;
-    background: var(--color-text);
-    color: var(--color-bg);
+    background: transparent;
+    color: var(--color-text);
     border: 1px solid var(--color-text);
     padding: 0.55rem 1.1rem;
     min-height: 44px;
@@ -127,22 +126,12 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    transition: color 120ms ease, border-color 120ms ease;
   }
 
-  #ttm-btn[data-state="idle"]:hover {
-    background: var(--link-blue);
-    border-color: var(--link-blue);
-  }
-
-  #ttm-btn:not([data-state="idle"]) {
-    background: transparent;
-    color: var(--color-text);
-  }
-
-  #ttm-btn:not([data-state="idle"]):hover {
-    color: var(--link-blue);
-    border-color: var(--link-blue);
+  #ttm-btn:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
   }
 
   .mic {
@@ -170,21 +159,21 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
     display: none;
   }
 
-  /* state: connecting — gray pulse */
+  /* state: connecting — soft yellow pulse */
   #ttm-btn[data-state="connecting"] .dot {
-    background: var(--color-muted);
+    background: #c69a3f;
     animation: ttm-pulse 1s ease-in-out infinite;
   }
 
-  /* state: listening — blue, slow pulse */
+  /* state: listening — green, slow pulse */
   #ttm-btn[data-state="listening"] .dot {
-    background: var(--link-blue);
+    background: #5a8a55;
     animation: ttm-pulse 1.6s ease-in-out infinite;
   }
 
-  /* state: speaking — red, fast pulse */
+  /* state: speaking — oxblood, fast pulse */
   #ttm-btn[data-state="speaking"] .dot {
-    background: var(--link-active);
+    background: var(--color-accent);
     animation: ttm-pulse 0.7s ease-in-out infinite;
   }
 
@@ -212,7 +201,7 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
   .status {
     font-family: var(--font-mono);
     font-size: 13px;
-    color: var(--color-text);
+    color: var(--color-accent);
     margin-top: 0.6rem;
   }
 </style>
