@@ -106,10 +106,12 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
 </script>
 
 <style>
-  /* Sits mid-page between the bio and the project list, so it is
-     spaced like a paragraph with a little extra room, with no rule. */
+  /* Sits right under the opening line of the bio. A thin rule below
+     separates it from the rest of the page. */
   .talk-to-me {
     margin: 1.5rem 0;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-rule);
   }
 
   .talk-to-me p {
