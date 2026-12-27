@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import latelyYaml from '../data/lately.yaml?raw';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { frozenPosts } from '../legacy/posts';
+import PostList from '../components/PostList.astro';
 
 interface Entry {
   date: string;
@@ -27,14 +28,6 @@ for (const e of entries) {
 const sorted = entries.slice().sort(
   (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
 );
-
-const fmtDate = (d: string | Date) =>
-  new Date(d).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
 
 // Used by the lately timeline so we can drop the year on mobile
 // (where the year is redundant — everything is current) while
@@ -85,8 +78,6 @@ const allWriting = [
     url: p.url,
   })),
 ].sort((a, b) => b.date.getTime() - a.date.getTime());
-
-const iso = (d: Date | string) => new Date(d).toISOString().slice(0, 10);
 ---
 
 <BaseLayout
@@ -136,18 +127,10 @@ const iso = (d: Date | string) => new Date(d).toISOString().slice(0, 10);
     </aside>
   </div>
 
-  <section class="lately-writing">
+  <section class="lately-writing" id="writing">
     <h2 class="lately-h2">Older writing</h2>
     <p class="lately-intro">Blog posts I wrote a while ago.</p>
-    <ul class="lately-writing-list" role="list">
-      {allWriting.map((post) => (
-        <li>
-          <span class="dot" aria-hidden="true">●</span>
-          <time datetime={iso(post.date)}>{fmtDate(post.date)}</time>
-          <a href={post.url}>{post.title}</a>
-        </li>
-      ))}
-    </ul>
+    <PostList posts={allWriting} />
   </section>
 </BaseLayout>
 
@@ -205,19 +188,8 @@ const iso = (d: Date | string) => new Date(d).toISOString().slice(0, 10);
 <style>
   .lately-h2 {
     font-size: 1.3rem;
-    position: relative;
-    padding-left: 14px;
     font-weight: 700;
     margin: 0 0 0.5em;
-  }
-  .lately-h2::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.25em;
-    bottom: 0.2em;
-    width: 3px;
-    background: var(--color-accent);
   }
   .lately-intro {
     color: var(--color-muted);
@@ -279,47 +251,10 @@ const iso = (d: Date | string) => new Date(d).toISOString().slice(0, 10);
     background: rgba(177, 69, 69, 0.13);
   }
 
-  /* Writing section — visually mirrors the lately timeline (dot +
-     date + text row) so it reads as a continuation rather than
-     a foreign block, but capped at the regular content column
-     width so it doesn't stretch the dotted leader across the
-     lately page's wide layout. */
+  /* Writing section — rows come from PostList.astro, which mirrors the
+     lately timeline (dot + date + text) so it reads as a continuation. */
   .lately-writing {
     margin-top: 3.5em;
-  }
-  .lately-writing-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    max-width: 720px;
-  }
-  .lately-writing-list li {
-    display: flex;
-    gap: 14px;
-    align-items: baseline;
-    padding: 8px 6px;
-    margin: 0 -6px;
-  }
-  .lately-writing-list .dot {
-    color: var(--color-accent);
-    font-size: 0.5rem;
-    flex-shrink: 0;
-    opacity: 0.35;
-    line-height: 1;
-    position: relative;
-    top: -0.15em;
-  }
-  .lately-writing-list time {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--color-muted);
-    font-variant-numeric: tabular-nums;
-    flex-shrink: 0;
-    min-width: 7em;
-  }
-  .lately-writing-list a {
-    flex: 1;
-    min-width: 0;
   }
 
   /* Pane has a fixed viewport-relative height so it occupies the

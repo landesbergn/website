@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { fmtDate, isoDate } from '../lib/dates';
 
 interface Props {
   title: string;
@@ -8,15 +9,14 @@ interface Props {
 }
 
 const { title, date, description } = Astro.props;
-const isoDate = date.toISOString().slice(0, 10);
 ---
 
 <BaseLayout title={`${title} — Noah Landesberg`} description={description}>
   <slot name="head" slot="head" />
   <article>
     <h1>{title}</h1>
-    <p class="post-meta"><time datetime={isoDate}>{isoDate}</time></p>
+    <p class="post-meta"><time datetime={isoDate(date)}>{fmtDate(date)}</time></p>
     <slot />
   </article>
-  <p class="back-link"><a href="/blog/">← All Writing</a></p>
+  <p class="back-link"><a href="/lately/#writing">← All Writing</a></p>
 </BaseLayout>

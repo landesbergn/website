@@ -5,6 +5,7 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
 {agentId && (
   <section class="talk-to-me" aria-label="Voice chat with Noah">
     <button id="ttm-btn" type="button" data-state="idle">
+      <svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
       <span class="dot" aria-hidden="true"></span>
       <span class="label">Talk to me</span>
     </button>
@@ -105,19 +106,28 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
 </script>
 
 <style>
+  /* Sits right under the opening line of the bio. A thin rule below
+     separates it from the rest of the page. */
   .talk-to-me {
-    margin: 2rem 0;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--rule, #e5e0d4);
+    margin: 1.5rem 0;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-rule);
   }
 
+  .talk-to-me p {
+    margin-bottom: 0;
+  }
+
+  /* Outlined button. Idle shows a mic icon and no status dot; during a
+     call the dot replaces the mic and reports call state. */
   #ttm-btn {
     font-family: inherit;
     font-size: 1rem;
     background: transparent;
-    color: #1c1c1c;
-    border: 1px solid #1c1c1c;
+    color: var(--color-text);
+    border: 1px solid var(--color-text);
     padding: 0.55rem 1.1rem;
+    min-height: 44px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -126,13 +136,18 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
   }
 
   #ttm-btn:hover {
-    color: #b14545;
-    border-color: #b14545;
+    color: var(--color-accent);
+    border-color: var(--color-accent);
   }
 
-  #ttm-btn:disabled {
-    cursor: progress;
-    opacity: 0.7;
+  .mic {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  #ttm-btn:not([data-state="idle"]) .mic {
+    display: none;
   }
 
   .dot {
@@ -140,14 +155,14 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
     height: 8px;
     border-radius: 50%;
     display: inline-block;
-    background: #b14545;
+    background: var(--color-muted);
     flex-shrink: 0;
     transition: background 200ms ease;
   }
 
-  /* state: idle — solid oxblood */
+  /* state: idle — no dot; nothing is happening yet */
   #ttm-btn[data-state="idle"] .dot {
-    background: #b14545;
+    display: none;
   }
 
   /* state: connecting — soft yellow pulse */
@@ -164,13 +179,13 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
 
   /* state: speaking — oxblood, fast pulse */
   #ttm-btn[data-state="speaking"] .dot {
-    background: #b14545;
+    background: var(--color-accent);
     animation: ttm-pulse 0.7s ease-in-out infinite;
   }
 
-  /* state: ending — grey, no animation */
+  /* state: ending — gray, no animation */
   #ttm-btn[data-state="ending"] .dot {
-    background: #6b6b6b;
+    background: var(--color-muted);
   }
 
   @keyframes ttm-pulse {
@@ -184,15 +199,15 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
 
   .disclosure {
     font-size: 14px;
-    color: #6b6b6b;
+    color: var(--color-muted);
     margin-top: 0.6rem;
     max-width: 56ch;
   }
 
   .status {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 13px;
-    color: #b14545;
+    color: var(--color-accent);
     margin-top: 0.6rem;
   }
 </style>
