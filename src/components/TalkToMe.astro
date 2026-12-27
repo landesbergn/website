@@ -106,10 +106,14 @@ const agentId = import.meta.env.PUBLIC_ELEVENLABS_AGENT_ID;
 </script>
 
 <style>
+  /* Sits mid-page between the bio and the project list, so it is
+     spaced like a paragraph with a little extra room, with no rule. */
   .talk-to-me {
-    margin: 2rem 0;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--color-rule);
+    margin: 1.5rem 0;
+  }
+
+  .talk-to-me p {
+    margin-bottom: 0;
   }
 
   /* Outlined button. Idle shows a mic icon and no status dot; during a
